@@ -8,14 +8,32 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-
+import com.example.telefonia_jlg_czg.UI.AutoSMSScreen
+import com.example.telefonia_jlg_czg.data.AutoSMSRepository
+import com.example.telefonia_jlg_czg.viewmodel.AutoSMSViewModel
+import android.Manifest
+import androidx.core.app.ActivityCompat
 class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
+        ActivityCompat.requestPermissions(
+            this,
+            arrayOf(
+                Manifest.permission.READ_PHONE_STATE,
+                Manifest.permission.SEND_SMS
+            ),
+            1
+        )
+
+        val repository = AutoSMSRepository(this)
+        val viewModel = AutoSMSViewModel(repository)
+
+        viewModel.loadData()
+
         setContent {
-            AutoSMSUI()
+            AutoSMSScreen(viewModel)
         }
     }
 }

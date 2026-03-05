@@ -7,7 +7,8 @@
         android:required="false" />
 
     <uses-permission android:name="android.permission.READ_PHONE_STATE"/>
-    <uses-permission android:name="android.permission.SEND_SMS"/>
+    <uses-permission android:name="android.permission.SEND_SMS"
+        tools:ignore="SmsAndCallLogPolicy" />
     <application
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -19,7 +20,7 @@
         android:theme="@style/Theme.Telefonia_JLG_CZG">
 
         <receiver
-            android:name=".CallReceiver"
+            android:name=".receiver.CallReceiver"
             android:exported="true">
 
             <intent-filter>
