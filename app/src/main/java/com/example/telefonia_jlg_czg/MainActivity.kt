@@ -33,7 +33,7 @@ class MainActivity : ComponentActivity() {
         viewModel.loadData()
 
         setContent {
-            AutoSMSScreen(viewModel)
+            AutoSMSScreen(viewModel) // Llama a la función AutoSMSScreen con el ViewModel
         }
     }
 }
@@ -43,9 +43,8 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun AutoSMSUI() {
 
-    var phoneNumber by remember { mutableStateOf("") }
-    var message by remember { mutableStateOf("") }
-
+    var phoneNumber by remember { mutableStateOf("") } // Estado para el número de teléfono
+    var message by remember { mutableStateOf("") } // Estado para el mensaje
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -72,10 +71,10 @@ fun AutoSMSUI() {
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        Button(onClick = {
+        Button(onClick = {  // Acción al hacer clic en el botón "Guardar" para guardar los datos
 
-            println("Número guardado: $phoneNumber")
-            println("Mensaje guardado: $message")
+            println("Número guardado: $phoneNumber") // Imprime el número de teléfono en la consola
+            println("Mensaje guardado: $message") // Imprime el mensaje en la consola
 
         }) {
             Text("Guardar")

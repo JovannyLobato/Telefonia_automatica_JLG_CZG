@@ -1,5 +1,6 @@
 package com.example.telefonia_jlg_czg.UI
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
@@ -9,8 +10,8 @@ import com.example.telefonia_jlg_czg.viewmodel.AutoSMSViewModel
 @Composable
 fun AutoSMSScreen(viewModel: AutoSMSViewModel) {
 
-    val phoneNumber by viewModel.phoneNumber
-    val message by viewModel.message
+    val phoneNumber by viewModel.phoneNumber // Obtiene el número de teléfono del ViewModel
+    val message by viewModel.message // Obtiene el mensaje del ViewModel
     Spacer(modifier = Modifier.height(16.dp))
     Column(
         modifier = Modifier
@@ -30,8 +31,8 @@ fun AutoSMSScreen(viewModel: AutoSMSViewModel) {
 
         Text("Mensaje automático")
 
-        OutlinedTextField(
-            value = message,
+        OutlinedTextField( // Campo de texto para el mensaje
+            value = message, // Valor actual del mensaje
             onValueChange = { viewModel.updateMessage(it) },
             modifier = Modifier.fillMaxWidth()
         )
@@ -39,7 +40,7 @@ fun AutoSMSScreen(viewModel: AutoSMSViewModel) {
         Spacer(modifier = Modifier.height(20.dp))
 
         Button(
-            onClick = { viewModel.saveData() }
+            onClick = { viewModel.saveData() } // Acción al hacer clic en el botón "Guardar configuración" hacia el ViewModel
         ) {
             Text("Guardar configuración")
         }
